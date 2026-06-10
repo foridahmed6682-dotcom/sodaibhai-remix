@@ -1,0 +1,13 @@
+{
+  "name": "সদাই ভাই",
+  "description": "Professional PWA e-commerce platform with native-like Android experience, advanced push notifications, and targeted email marketing systems.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "PWA",
+    "Real-time tracking",
+    "Firebase Backend",
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

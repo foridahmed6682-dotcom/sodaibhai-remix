@@ -1,0 +1,346 @@
+{
+  "entities": {
+    "AbandonedCart": {
+      "title": "Abandoned Cart",
+      "description": "Tracking users who added items to cart but didn't checkout",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "lastUpdated": { "type": "string", "format": "date-time" },
+        "notificationSent": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["abandoned", "recovered", "expired"] }
+      },
+      "required": ["userId", "items", "totalAmount", "lastUpdated"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promo codes for discounts",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "type": { "type": "string", "enum": ["percentage", "fixed", "free_delivery"] },
+        "value": { "type": "number" },
+        "minOrder": { "type": "number" },
+        "maxDiscount": { "type": "number" },
+        "expiryDate": { "type": "string", "format": "date-time" },
+        "usageLimit": { "type": "integer" },
+        "usedCount": { "type": "integer" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "type", "value", "isActive"]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Dynamic product offers like Flash Deals, Weekend Deals, Category Sales, etc.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "bannerImage": { "type": "string" },
+        "type": { "type": "string", "enum": ["flash", "weekend", "midnight", "festival", "category", "product"] },
+        "discountType": { "type": "string", "enum": ["percentage", "fixed"] },
+        "discountAmount": { "type": "number" },
+        "targetType": { "type": "string", "enum": ["all", "category", "subcategory", "products"] },
+        "productIds": { "type": "array", "items": { "type": "string" } },
+        "categoryId": { "type": "string" },
+        "subCategoryId": { "type": "string" },
+        "startTime": { "type": "string", "format": "date-time" },
+        "endTime": { "type": "string", "format": "date-time" },
+        "timerEnabled": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "sendPush": { "type": "boolean" },
+        "pushTitle": { "type": "string" },
+        "pushBody": { "type": "string" },
+        "redirectType": { "type": "string", "enum": ["deal", "category", "product", "custom"] },
+        "redirectId": { "type": "string" },
+        "hasDetailsPage": { "type": "boolean" },
+        "detailsTitle": { "type": "string" },
+        "detailsDescription": { "type": "string" },
+        "detailsBanner": { "type": "string" },
+        "detailsCTA": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "type", "startTime", "endTime"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["customer", "seller", "admin", "rider"] },
+        "phoneNumber": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "addresses": { "type": "array", "items": { "type": "string" } },
+        "isBlocked": { "type": "boolean" },
+        "location": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A farm product or food item",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "price": { "type": "number" },
+        "discountPrice": { "type": "number" },
+        "unit": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "category": { "type": "string" },
+        "subCategory": { "type": "string" },
+        "subCategoryEn": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "description": { "type": "string" },
+        "descriptionEn": { "type": "string" },
+        "seoDescription": { "type": "string" },
+        "seoKeywords": { "type": "string" },
+        "image": { "type": "string" },
+        "farmerId": { "type": "string" },
+        "farmerName": { "type": "string" },
+        "location": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "isApproved": { "type": "boolean" },
+        "isFlashSale": { "type": "boolean" },
+        "isBundle": { "type": "boolean" },
+        "isPreOrder": { "type": "boolean" },
+        "stockStatus": { "type": "string", "enum": ["In Stock", "Out of Stock"] },
+        "salesCount": { "type": "integer", "description": "Number of times this product has been sold" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "price", "unit", "category", "farmerId"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer order",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "items": { "type": "array" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "verified", "confirmed", "shipped", "delivered", "cancelled"] },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["cod", "bkash", "nagad", "rocket"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "verified", "failed"] },
+        "sellerIds": { "type": "array", "items": { "type": "string" } },
+        "transactionId": { "type": "string" },
+        "riderId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "items", "total", "status", "address", "phone", "paymentMethod", "paymentStatus", "sellerIds", "transactionId"]
+    },
+    "DeliveryArea": {
+      "title": "Delivery Area",
+      "description": "Supported delivery locations and fees",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "fee": { "type": "number" }
+      },
+      "required": ["name", "fee"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Banner slider images",
+      "type": "object",
+      "properties": {
+        "image": { "type": "string" },
+        "title": { "type": "string" },
+        "link": { "type": "string" },
+        "type": { "type": "string", "enum": ["hero", "offer"] }
+      },
+      "required": ["image", "type"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "Social stories for products, customers, or sellers",
+      "type": "object",
+      "properties": {
+        "image": { "type": "string" },
+        "title": { "type": "string" },
+        "type": { "type": "string", "enum": ["product", "customer", "seller"] },
+        "userId": { "type": "string" }
+      },
+      "required": ["image", "type"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product categories",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "image": { "type": "string" },
+        "subCategories": { "type": "array", "items": { "type": "string" } },
+        "subCategoriesEn": { "type": "array", "items": { "type": "string" } },
+        "salesCount": { "type": "integer", "description": "Aggregate sales of all products in this category" }
+      },
+      "required": ["title", "image"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Product reviews",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userPhoto": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "rating", "comment"]
+    },
+    "Wishlist": {
+      "title": "Wishlist",
+      "description": "User wishlist items",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "App notifications for users",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["order", "promo", "system", "payment", "inventory"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "type", "read"]
+    },
+    "FCMToken": {
+      "title": "FCM Token",
+      "description": "Stored device token for push notifications",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "token": { "type": "string" },
+        "platform": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "token", "updatedAt"]
+    },
+    "Payout": {
+      "title": "Payout",
+      "description": "Payout requests and history for sellers or riders",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "amount": { "type": "number" },
+        "method": { "type": "string" },
+        "account": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "completed", "rejected"] },
+        "role": { "type": "string", "enum": ["seller", "rider"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "amount", "status", "role"]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Flash deals and temporal discounts",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "percentage": { "type": "number" },
+        "duration": { "type": "number" },
+        "endTime": { "type": "string", "format": "date-time" },
+        "targetType": { "type": "string", "enum": ["all", "category", "product"] },
+        "targetId": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "percentage", "endTime", "targetType", "isActive"]
+    },
+    "Page": {
+      "title": "Page",
+      "description": "Static pages like Privacy Policy, Refund Policy, etc.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "slug": { "type": "string" },
+        "content": { "type": "string" },
+        "isVisible": { "type": "boolean" },
+        "seoTitle": { "type": "string" },
+        "seoDescription": { "type": "string" },
+        "seoKeywords": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "slug", "content", "isVisible"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "Users of the platform" },
+    "/products/{productId}": { "schema": "Product", "description": "Products available in the marketplace" },
+    "/orders/{orderId}": { "schema": "Order", "description": "Customer orders" },
+    "/banners/{bannerId}": { "schema": "Banner", "description": "Promotional banners" },
+    "/stories/{storyId}": { "schema": "Story", "description": "Marketplace stories" },
+    "/categories/{categoryId}": { "schema": "Category", "description": "Product categories" },
+    "/delivery_areas/{areaId}": { "schema": "DeliveryArea", "description": "Delivery zones" },
+    "/reviews/{reviewId}": { "schema": "Review", "description": "Product reviews" },
+    "/wishlist/{wishId}": { "schema": "Wishlist", "description": "User wishlist items" },
+    "/notifications/{notificationId}": { "schema": "Notification", "description": "User notifications" },
+    "/fcmTokens/{tokenId}": { "schema": "FCMToken", "description": "Device tokens for push" },
+    "/payouts/{payoutId}": { "schema": "Payout", "description": "Payout requests" },
+    "/promotions/{promoId}": { "schema": "Promotion", "description": "Flash deals and temporal discounts" },
+    "/pages/{pageId}": { "schema": "Page", "description": "Static content pages" },
+    "/coupons/{couponId}": { "schema": "Coupon", "description": "Promo codes" },
+    "/abandoned_carts/{cartId}": { "schema": "AbandonedCart", "description": "Abandoned cart tracking" },
+    "/offers/{offerId}": { "schema": "Offer", "description": "Dynamic offers" },
+    "settings": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "logo": { "type": "string" },
+          "appName": { "type": "string" },
+          "screenshotMobile": { "type": "string" },
+          "screenshotDesktop": { "type": "string" },
+          "promoBanner": { "type": "string" },
+          "announcementBar": { "type": "string" },
+          "supportEmail": { "type": "string" },
+          "shopAddress": { "type": "string" },
+          "maintenanceMode": { "type": "boolean" },
+          "whatsappNumber": { "type": "string" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "description": "Global app settings like logo, app name, screenshots and maintenance mode"
+    },
+    "bundles": {
+      "schema": "Product",
+      "description": "Bundle offers and family packs"
+    },
+    "pwa_installs": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "timestamp": { "type": "string", "format": "date-time" },
+          "platform": { "type": "string" },
+          "userAgent": { "type": "string" }
+        },
+        "required": ["timestamp", "platform", "userAgent"]
+      },
+      "description": "Log of PWA installations"
+    }
+  }
+}
